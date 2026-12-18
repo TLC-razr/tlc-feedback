@@ -1,5 +1,86 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ТЛЦ — обратная связь</title><style>
 *{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#173047;font:16px/1.5 system-ui,sans-serif}header{background:#fff;padding:20px max(24px,calc((100% - 800px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}header a{color:#17465d;text-decoration:none;font-size:14px}.brand{font-size:32px;font-weight:900;letter-spacing:2px;color:#17465d}.brand img{max-width:160px;max-height:60px;vertical-align:middle}main{max-width:800px;margin:28px auto;padding:0 18px}.hero{background:linear-gradient(120deg,#12354d,#1e6578);color:white;border-radius:20px 20px 0 0;padding:32px}h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:12px 0}small{opacity:.85}.panel{background:white;padding:30px 32px;border-radius:0 0 20px 20px;box-shadow:0 10px 35px #17304715}label{display:block;font-weight:650;margin:20px 0 8px}textarea,input{font:inherit;width:100%;border:1px solid #b8cbd5;border-radius:10px;padding:12px;background:#fbfdfe}textarea{resize:vertical;min-height:92px}textarea:focus,input:focus{outline:2px solid #1b8195}button{background:#176478;color:white;border:0;border-radius:10px;padding:14px 24px;font:inherit;font-weight:650;cursor:pointer;margin-top:22px}button:disabled{opacity:.5}footer{text-align:center;color:#536d7d;font-size:13px;padding:24px}#message{margin-top:16px;white-space:pre-wrap}.test{background:#fff1cb;padding:10px;border-radius:8px;color:#725318}.hidden{position:absolute;left:-10000px} @media(max-width:500px){.panel,.hero{padding:22px}}
-</style><header><div class="brand"><img src="logo.png" alt="ТЛЦ" referrerpolicy="no-referrer" onerror="if(!this.dataset.remote){this.dataset.remote='1';this.src='https://t-lc.ru/local/templates/tlc/images/LogoTLC.png';}else{this.replaceWith(document.createTextNode('ТЛЦ'));}"></div><a href="https://www.t-lc.ru/">Транспортно-Логистический Центр</a></header><main><section class="hero"><small>ОБРАТНАЯ СВЯЗЬ · 1–2 МИНУТЫ</small><h1>Помогите нам стать лучше для Вас!</h1><p>Нам важно Ваше мнение о нашей работе и условиях сотрудничества. Будем благодарны за честные замечания и предложения.</p></section><section class="panel"><p>Ответьте на любой из вопросов. Название компании — по желанию.</p><div id="test" class="test" hidden>Тестовый режим. Ответ будет помечен как тестовый.</div><form id="form"><label for="complaint">Что Вас не устраивает в нашей работе или условиях сотрудничества?</label><textarea id="complaint" name="complaint" maxlength="5000"></textarea><label for="barrier">Что мешает Вам передавать нам больше заявок на перевозку?</label><textarea id="barrier" name="barrier" maxlength="5000"></textarea><label for="wish">Что Вы посоветовали бы нам изменить или улучшить?</label><textarea id="wish" name="wish" maxlength="5000"></textarea><label for="company">Название Вашей компании <small> · необязательно</small></label><input id="company" name="company" maxlength="250"><div class="hidden" aria-hidden="true"><input name="_gotcha" tabindex="-1" autocomplete="off"></div><p><small>Не указывайте персональные данные, номера документов или конфиденциальные сведения. Ответы передаются через подключенный сервис приема форм.</small></p><button id="send">Отправить обратную связь</button><div id="message" role="status" aria-live="polite"></div></form></section></main><footer>ТЛЦ · Ваше мнение важно для нас</footer><script src="config.js"></script><script>
-const f=document.querySelector('#form'), m=document.querySelector('#message'), btn=document.querySelector('#send'), cfg=window.TLC_CONFIG;document.querySelector('#test').hidden=!cfg.testMode;f.addEventListener('submit',async e=>{e.preventDefault();let data=new FormData(f);if(!['complaint','barrier','wish'].some(k=>String(data.get(k)).trim())){m.textContent='Пожалуйста, ответьте хотя бы на один вопрос.';return}if(!cfg.endpoint){m.textContent='Прием ответов пока не настроен. Данные не отправлены.';return}const direct=/^https:\/\/formsubmit\.co\/ajax\/(?:info@t-lc\.ru|[a-z0-9]+)$/i.test(cfg.endpoint);if(!direct&&!/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(cfg.endpoint)){m.textContent='Некорректная настройка адреса приема.';return}data.set('test',cfg.testMode?'yes':'no');data.set('_subject',cfg.testMode?'ТЛЦ — ТЕСТ опроса':'ТЛЦ — новый отзыв');data.set('response_id',crypto.randomUUID());if(direct){data.set('_honey',String(data.get('_gotcha')||''));data.delete('_gotcha');data.set('_template','table');}btn.disabled=true;m.textContent='Отправляем…';try{let r=await fetch(cfg.endpoint,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!r.ok)throw Error();if(direct){const result=await r.json();if(result.success!==true&&result.success!=='true')throw Error();}f.reset();m.textContent=cfg.testMode?'Тест принят сервисом. Проверьте почту info@t-lc.ru и при необходимости подтвердите адрес.':'Спасибо за Вашу обратную связь! Мы рассмотрим Ваши замечания и предложения.'}catch{m.textContent='Не удалось подтвердить отправку. Проверьте соединение и попробуйте снова.'}finally{btn.disabled=false}})
+</style><header><div class="brand"><img src="logo.png" alt="ТЛЦ" referrerpolicy="no-referrer" onerror="if(!this.dataset.remote){this.dataset.remote='1';this.src='https://t-lc.ru/local/templates/tlc/images/LogoTLC.png';}else{this.replaceWith(document.createTextNode('ТЛЦ'));}"></div><a href="https://www.t-lc.ru/">Транспортно-Логистический Центр</a></header><main><section class="hero"><small>ОБРАТНАЯ СВЯЗЬ · 1–2 МИНУТЫ</small><h1>Помогите нам стать лучше для Вас!</h1><p>Нам важно Ваше мнение о нашей работе и условиях сотрудничества. Будем благодарны за честные замечания и предложения.</p></section><section class="panel"><p>Ответьте на любой из вопросов.</p><div id="test" class="test" hidden>Тестовый режим. Ответ будет помечен как тестовый.</div><form id="form"><label for="complaint">Что Вас не устраивает в нашей работе или условиях сотрудничества?</label><textarea id="complaint" name="complaint" maxlength="5000"></textarea><label for="barrier">Что мешает Вам передавать нам больше заявок на перевозку?</label><textarea id="barrier" name="barrier" maxlength="5000"></textarea><label for="wish">Что Вы посоветовали бы нам изменить или улучшить?</label><textarea id="wish" name="wish" maxlength="5000"></textarea><label for="company">Название Вашей компании</label><input id="company" name="company" maxlength="250"><div class="hidden" aria-hidden="true"><input name="_gotcha" tabindex="-1" autocomplete="off"></div><p><small>Не указывайте персональные данные, номера документов или конфиденциальные сведения. Ответы передаются через подключенный сервис приема форм.</small></p><button id="send">Отправить обратную связь</button><div id="message" role="status" aria-live="polite"></div></form></section></main><footer>ТЛЦ · Ваше мнение важно для нас</footer><script src="config.js"></script><script>
+const form = document.querySelector('#form');
+const message = document.querySelector('#message');
+const button = document.querySelector('#send');
+const config = window.TLC_CONFIG || {};
+const testBanner = document.querySelector('#test');
+testBanner.hidden = !config.testMode;
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  message.textContent = '';
+
+  const formData = new FormData(form);
+  const requiredAnswers = ['complaint', 'barrier', 'wish'];
+  if (!requiredAnswers.some((key) => String(formData.get(key) || '').trim())) {
+    message.textContent = 'Пожалуйста, ответьте хотя бы на один вопрос.';
+    return;
+  }
+
+  if (!config.endpoint) {
+    message.textContent = 'Приём ответов не настроен. Обратитесь к администратору формы.';
+    return;
+  }
+
+  if (!/^https:\/\/formsubmit\.co\/ajax\/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(config.endpoint)) {
+    message.textContent = 'Некорректно настроен адрес приёма ответов. Обратитесь к администратору формы.';
+    return;
+  }
+
+  const isTest = Boolean(config.testMode);
+  const payload = Object.fromEntries(formData.entries());
+  const honeypot = String(payload._gotcha || '');
+  delete payload._gotcha;
+  payload._honey = honeypot;
+  payload.test = isTest ? 'yes' : 'no';
+  payload._subject = isTest ? 'ТЛЦ — ТЕСТ опроса' : 'ТЛЦ — новый отзыв';
+  payload._template = 'table';
+  payload.response_id = (window.crypto && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : `tlc-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
+  button.disabled = true;
+  message.textContent = 'Отправляем ответ…';
+
+  try {
+    // FormSubmit's AJAX API documents a JSON request with an Accept header.
+    const response = await fetch(config.endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const responseText = await response.text();
+    let result = {};
+    try { result = responseText ? JSON.parse(responseText) : {}; }
+    catch (_) { throw new Error(`Сервис вернул непонятный ответ (HTTP ${response.status}).`); }
+
+    if (!response.ok) {
+      throw new Error(result.message || `Сервис приёма ответов вернул ошибку HTTP ${response.status}.`);
+    }
+    if (String(result.success).toLowerCase() !== 'true') {
+      throw new Error(result.message || 'Сервис не подтвердил приём ответа. Проверьте активацию адреса info@t-lc.ru.');
+    }
+
+    form.reset();
+    message.textContent = isTest
+      ? 'Тестовый ответ принят сервисом. Проверьте info@t-lc.ru, включая папку «Спам», и подтвердите адрес, если FormSubmit прислал письмо активации.'
+      : 'Спасибо за Вашу обратную связь! Ваш ответ принят.';
+  } catch (error) {
+    console.error('TLC form submission error:', error);
+    const reason = error && error.message ? error.message : 'Неизвестная ошибка.';
+    if (error instanceof TypeError) {
+      message.textContent = 'Не удалось связаться с сервисом отправки. Проверьте интернет-соединение, откройте опубликованный сайт GitHub Pages (не локальный HTML-файл) и попробуйте ещё раз. Если ошибка повторится, попросите ИТ проверить запрос к formsubmit.co в инструментах разработчика браузера.';
+    } else {
+      message.textContent = `Ответ не подтверждён: ${reason} Если ошибка повторится, обратитесь к администратору формы.`;
+    }
+  } finally {
+    button.disabled = false;
+  }
+});
 </script></html>
